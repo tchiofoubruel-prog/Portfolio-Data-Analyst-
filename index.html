@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title> Bruel Tchiofouo Yemelo - Économiste Quantitatif</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+/* ── TOKENS ──────────────────────────────────────────────── */
+:root {
+  --white: #FFFFFF;
+  --off: #F5F5F7;
+  --surface: #FBFBFD;
+  --border: rgba(0,0,0,0.08);
+  --border-mid: rgba(0,0,0,0.12);
+  --ink: #1D1D1F;
+  --ink2: #3A3A3C;
+  --ink3: #636366;
+  --ink4: #8E8E93;
+  --accent: #0071E3;
+  --accent-light: #E8F1FB;
+  --green: #28A745;
+  --green-light: #E8F5EB;
+  --amber: #B8860B;
+  --amber-light: #FBF5E6;
+  --r: 18px;
+  --r-lg: 28px;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.07), 0 1px 2px rgba(0,0,0,0.05);
+  --shadow: 0 4px 24px rgba(0,0,0,0.07), 0 1px 4px rgba(0,0,0,0.05);
+  --shadow-lg: 0 12px 48px rgba(0,0,0,0.1), 0 4px 12px rgba(0,0,0,0.06);
+  --font: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-mono: 'Geist Mono', 'SF Mono', monospace;
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ── RESET ───────────────────────────────────────────────── */
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; font-size:16px; -webkit-font-smoothing:antialiased; }
+body { font-family:var(--font); background:var(--white); color:var(--ink); overflow-x:hidden; }
+a { text-decoration:none; color:inherit; }
+img { display:block; max-width:100%; }
+button { font-family:var(--font); cursor:pointer; border:none; background:none; }
+
+/* ── SCROLLBAR ───────────────────────────────────────────── */
+::-webkit-scrollbar { width:5px; }
+::-webkit-scrollbar-track { background:transparent; }
+::-webkit-scrollbar-thumb { background:rgba(0,0,0,0.15); border-radius:3px; }
+
+/* ── NAV ─────────────────────────────────────────────────── */
+.nav {
+  position:fixed; top:0; left:0; right:0; z-index:900;
+  height:52px;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:0 max(24px, 5vw);
+  background:rgba(255,255,255,0.82);
+  backdrop-filter:saturate(180%) blur(20px);
+  -webkit-backdrop-filter:saturate(180%) blur(20px);
+  border-bottom:1px solid var(--border);
+  transition:background 0.3s var(--ease);
+}
+.nav-logo {
+  font-family:var(--font-mono); font-size:13px; font-weight:400;
+  color:var(--ink); letter-spacing:0.02em;
+}
+.nav-logo span { color:var(--accent); }
+.nav-links {
+  display:flex; gap:28px; list-style:none;
+  position:absolute; left:50%; transform:translateX(-50%);
+}
+.nav-links a {
+  font-size:13px; font-weight:400; color:var(--ink3);
+  letter-spacing:0.01em; transition:color 0.2s;
+}
+.nav-links a:hover { color:var(--ink); }
+.nav-right { display:flex; align-items:center; gap:12px; }
+
+/* Lang pill */
+.lang-pill {
+  display:flex; align-items:center; gap:1px;
+  background:var(--off); border-radius:99px;
+  padding:3px; border:1px solid var(--border);
+}
+.lang-btn {
+  font-size:11px; font-weight:500; letter-spacing:0.04em;
+  padding:4px 10px; border-radius:99px;
+  color:var(--ink4); transition:all 0.2s;
+}
+.lang-btn.active { background:var(--white); color:var(--ink); box-shadow:var(--shadow-sm); }
+
+.nav-cv {
+  font-size:12px; font-weight:500;
+  padding:7px 16px; border-radius:99px;
+  background:var(--ink); color:var(--white);
+  letter-spacing:0.02em; transition:all 0.2s;
+}
+.nav-cv:hover { background:var(--ink2); transform:translateY(-1px); }
+
+.burger {
+  display:none; flex-direction:column; gap:4px;
+  padding:6px; cursor:pointer;
+}
+.burger span { display:block; width:20px; height:1.5px; background:var(--ink); border-radius:2px; transition:all 0.3s; }
+
+/* Mobile menu */
+.mobile-nav {
+  display:none; position:fixed; inset:0; z-index:800;
+  background:rgba(255,255,255,0.97);
+  backdrop-filter:blur(20px);
+  flex-direction:column; align-items:center; justify-content:center;
+  gap:36px;
+}
+.mobile-nav.open { display:flex; }
+.mobile-nav a { font-family:var(--font-serif); font-size:36px; color:var(--ink3); transition:color 0.2s; }
+.mobile-nav a:hover { color:var(--ink); }
+.mobile-close { position:absolute; top:20px; right:max(24px,5vw); font-size:22px; color:var(--ink3); }
+
+/* ── HERO ────────────────────────────────────────────────── */
+.hero {
+  min-height:100svh;
+  display:flex; flex-direction:column;
+  justify-content:flex-end;
+  padding:0 max(24px,6vw) 80px;
+  padding-top:100px;
+  position:relative; overflow:hidden;
+  background:var(--white);
+}
+
+/* Subtle grid */
+.hero::before {
+  content:''; position:absolute; inset:0;
+  background-image:
+    linear-gradient(rgba(0,0,0,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,0,0,0.025) 1px, transparent 1px);
+  background-size:60px 60px;
+  mask-image:radial-gradient(ellipse 80% 80% at 50% 0%, black 40%, transparent 100%);
+  pointer-events:none;
+}
+
+.hero-available {
+  display:inline-flex; align-items:center; gap:8px;
+  font-family:var(--font-mono); font-size:11px; font-weight:400;
+  color:var(--green); letter-spacing:0.06em; text-transform:uppercase;
+  margin-bottom:32px;
+}
+.hero-available::before {
+  content:''; width:6px; height:6px; border-radius:50%;
+  background:var(--green); flex-shrink:0;
+  animation:blink 2.5s ease-in-out infinite;
+}
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+.hero-content {
+  max-width:1200px; width:100%;
+  display:grid; grid-template-columns:1fr 340px;
+  gap:64px; align-items:end;
+}
+
+.hero-text {}
+.hero-headline {
+  font-family:var(--font-serif);
+  font-size:clamp(52px, 7vw, 100px);
+  line-height:1.0; letter-spacing:-0.02em;
+  color:var(--ink); margin-bottom:28px;
+  font-weight:400;
+}
+.hero-headline em { font-style:italic; color:var(--ink3); }
+
+.hero-sub {
+  font-size:17px; color:var(--ink3); font-weight:300;
+  line-height:1.65; max-width:560px; margin-bottom:40px;
+}
+.hero-sub strong { color:var(--ink); font-weight:500; }
+
+.hero-stats {
+  display:flex; gap:40px; margin-bottom:44px;
+  padding-top:32px; border-top:1px solid var(--border);
+}
+.hero-stat {}
+.hero-stat .sv {
+  font-family:var(--font-serif); font-size:36px;
+  color:var(--ink); line-height:1; margin-bottom:4px;
+}
+.hero-stat .sl {
+  font-size:11px; color:var(--ink4); font-weight:400;
+  letter-spacing:0.04em; text-transform:uppercase;
+}
+
+.hero-btns { display:flex; gap:12px; flex-wrap:wrap; }
+.btn-dark {
+  padding:13px 26px; border-radius:99px;
+  background:var(--ink); color:var(--white);
+  font-size:14px; font-weight:500; letter-spacing:0.01em;
+  transition:all 0.2s var(--ease);
+  display:inline-flex; align-items:center; gap:8px;
+}
+.btn-dark:hover { background:var(--ink2); transform:translateY(-1px); box-shadow:var(--shadow); }
+.btn-outline {
+  padding:13px 26px; border-radius:99px;
+  border:1px solid var(--border-mid); color:var(--ink2);
+  font-size:14px; font-weight:400;
+  transition:all 0.2s var(--ease);
+  display:inline-flex; align-items:center; gap:8px;
+}
+.btn-outline:hover { border-color:var(--ink); color:var(--ink); transform:translateY(-1px); }
+
+/* Hero photo */
+.hero-photo-col {
+  display:flex; flex-direction:column; align-items:center;
+  gap:20px; padding-bottom:8px;
+}
+.hero-photo-frame {
+  width:280px; height:340px;
+  border-radius:var(--r-lg);
+  overflow:hidden;
+  background:var(--off);
+  box-shadow:var(--shadow-lg);
+  position:relative;
+}
+.hero-photo-frame img {
+  width:100%; height:100%; object-fit:cover;
+  transition:transform 0.6s var(--ease);
+}
+.hero-photo-frame:hover img { transform:scale(1.03); }
+.hero-photo-frame .overlay {
+  position:absolute; inset:0;
+  background:linear-gradient(to top, rgba(0,0,0,0.08) 0%, transparent 60%);
+  pointer-events:none;
+}
+
+.hero-photo-tags {
+  display:flex; flex-direction:column; gap:8px; width:100%;
+}
+.photo-tag {
+  display:flex; align-items:center; justify-content:space-between;
+  padding:10px 14px; border-radius:12px;
+  background:var(--off); border:1px solid var(--border);
+  font-size:12px;
+}
+.photo-tag .pt-label { color:var(--ink3); font-weight:400; }
+.photo-tag .pt-val { color:var(--ink); font-weight:500; font-family:var(--font-mono); font-size:11px; }
+
+/* ── SECTION WRAPPER ─────────────────────────────────────── */
+.section {
+  padding:100px max(24px,6vw);
+  max-width:calc(1200px + max(24px,6vw)*2);
+  margin:0 auto;
+}
+.section.bg-off { background:var(--off); max-width:100%; padding:100px max(24px,6vw); }
+.section.bg-off .section-inner { max-width:1200px; margin:0 auto; }
+.section-inner { max-width:1200px; margin:0 auto; }
+
+.section-eyebrow {
+  font-family:var(--font-mono); font-size:11px; font-weight:400;
+  color:var(--ink4); letter-spacing:0.1em; text-transform:uppercase;
+  margin-bottom:14px;
+}
+.section-h {
+  font-family:var(--font-serif);
+  font-size:clamp(32px,4vw,52px);
+  font-weight:400; letter-spacing:-0.01em;
+  color:var(--ink); line-height:1.1;
+  margin-bottom:16px;
+}
+.section-h em { font-style:italic; color:var(--ink3); }
+.section-body {
+  font-size:16px; color:var(--ink3); font-weight:300;
+  line-height:1.7; max-width:560px; margin-bottom:56px;
+}
+
+/* ── ABOUT ───────────────────────────────────────────────── */
+.about-grid {
+  display:grid; grid-template-columns:1fr 1fr;
+  gap:80px; align-items:start;
+}
+.about-text-col {}
+.about-p {
+  font-size:16px; color:var(--ink3); line-height:1.75;
+  margin-bottom:20px; font-weight:300;
+}
+.about-p strong { color:var(--ink); font-weight:500; }
+.about-p:last-of-type { margin-bottom:0; }
+
+.about-cards-col {}
+.kpi-list {
+  display:flex; flex-direction:column; gap:1px;
+  border-radius:var(--r); overflow:hidden;
+  border:1px solid var(--border); background:var(--border);
+  box-shadow:var(--shadow-sm);
+}
+.kpi-row {
+  display:flex; align-items:center; justify-content:space-between;
+  padding:16px 20px; background:var(--white);
+  transition:background 0.15s;
+}
+.kpi-row:hover { background:var(--off); }
+.kpi-row .kr-label { font-size:13px; color:var(--ink3); font-weight:400; }
+.kpi-row .kr-val {
+  font-family:var(--font-serif); font-size:22px;
+  color:var(--ink); font-weight:400;
+}
+.kpi-row .kr-val small {
+  font-family:var(--font-mono); font-size:11px;
+  color:var(--ink4); margin-left:2px; font-weight:300;
+}
+
+/* Divider */
+.divider {
+  width:100%; height:1px; background:var(--border);
+  margin:0;
+}
+
+/* ── SKILLS ──────────────────────────────────────────────── */
+.skills-columns {
+  display:grid; grid-template-columns:repeat(3,1fr);
+  gap:24px;
+}
+.skill-card {
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:var(--r-lg);
+  padding:28px;
+  box-shadow:var(--shadow-sm);
+  transition:all 0.25s var(--ease);
+}
+.skill-card:hover {
+  box-shadow:var(--shadow);
+  transform:translateY(-2px);
+  border-color:var(--border-mid);
+}
+.skill-card-icon {
+  width:40px; height:40px; border-radius:10px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:18px; margin-bottom:16px;
+}
+.skill-card-title {
+  font-size:15px; font-weight:500; color:var(--ink);
+  margin-bottom:8px;
+}
+.skill-card-tools {
+  font-family:var(--font-mono); font-size:11px;
+  color:var(--accent); letter-spacing:0.03em;
+  margin-bottom:14px; line-height:1.6;
+}
+.skill-card-desc {
+  font-size:13px; color:var(--ink3); line-height:1.65;
+  font-weight:300;
+}
+
+/* Skill methods — horizontal pills grid */
+.methods-grid {
+  display:flex; flex-wrap:wrap; gap:8px;
+  margin-top:40px;
+}
+.method-pill {
+  padding:7px 14px; border-radius:99px;
+  border:1px solid var(--border);
+  font-size:12px; color:var(--ink3); font-weight:400;
+  background:var(--white);
+  transition:all 0.2s;
+}
+.method-pill:hover {
+  border-color:var(--accent);
+  color:var(--accent);
+  background:var(--accent-light);
+}
+.method-pill.featured {
+  background:var(--ink); color:var(--white);
+  border-color:var(--ink);
+}
+
+/* ── PROJECTS ────────────────────────────────────────────── */
+.project-filters {
+  display:flex; gap:6px; flex-wrap:wrap; margin-bottom:40px;
+}
+.pf-btn {
+  font-size:12px; font-weight:400; letter-spacing:0.02em;
+  padding:6px 16px; border-radius:99px;
+  border:1px solid var(--border);
+  color:var(--ink3); background:var(--white);
+  transition:all 0.2s;
+}
+.pf-btn:hover { border-color:var(--ink); color:var(--ink); }
+.pf-btn.active { background:var(--ink); color:var(--white); border-color:var(--ink); }
+
+.projects-list {
+  display:flex; flex-direction:column; gap:1px;
+  border-radius:var(--r-lg); overflow:hidden;
+  border:1px solid var(--border); background:var(--border);
+  box-shadow:var(--shadow-sm);
+}
+.project-item {
+  background:var(--white); padding:28px 32px;
+  display:grid; grid-template-columns:60px 1fr auto;
+  gap:24px; align-items:start;
+  transition:background 0.15s var(--ease), transform 0.2s var(--ease);
+  cursor:pointer; position:relative;
+}
+.project-item.hidden { display:none; }
+.project-item:hover { background:var(--off); }
+.project-item::after {
+  content:'→'; position:absolute; right:32px; top:50%; transform:translateY(-50%);
+  font-size:16px; color:var(--ink4);
+  transition:all 0.2s var(--ease); opacity:0;
+}
+.project-item:hover::after { opacity:1; transform:translateY(-50%) translateX(4px); }
+
+.project-num {
+  font-family:var(--font-mono); font-size:12px;
+  color:var(--ink4); font-weight:300;
+  padding-top:2px;
+}
+.project-info {}
+.project-name {
+  font-size:15px; font-weight:500; color:var(--ink);
+  margin-bottom:6px; line-height:1.3;
+}
+.project-desc-short {
+  font-size:13px; color:var(--ink3); line-height:1.55;
+  font-weight:300; margin-bottom:10px;
+}
+.project-tags { display:flex; gap:6px; flex-wrap:wrap; }
+.ptag {
+  font-family:var(--font-mono); font-size:10px; font-weight:400;
+  padding:2px 8px; border-radius:4px;
+  border:1px solid var(--border); color:var(--ink4);
+  letter-spacing:0.03em;
+}
+.project-meta {
+  display:flex; flex-direction:column; align-items:flex-end;
+  gap:8px; padding-top:2px; min-width:100px;
+}
+.project-level-badge {
+  font-size:10px; font-weight:500; letter-spacing:0.04em;
+  padding:3px 10px; border-radius:99px;
+  text-transform:uppercase;
+}
+.lvl-inter { background:var(--green-light); color:var(--green); }
+.lvl-advanced { background:var(--accent-light); color:var(--accent); }
+.lvl-expert { background:#F3E8FF; color:#7C3AED; }
+.project-kpi {
+  font-family:var(--font-mono); font-size:11px;
+  color:var(--ink4); font-weight:300;
+}
+
+/* ── EXPERIENCE ──────────────────────────────────────────── */
+.exp-items { display:flex; flex-direction:column; }
+.exp-item {
+  display:grid; grid-template-columns:140px 1fr;
+  gap:48px;
+  padding:40px 0;
+  border-bottom:1px solid var(--border);
+}
+.exp-item:last-child { border-bottom:none; }
+.exp-date {
+  font-family:var(--font-mono); font-size:11px;
+  color:var(--ink4); font-weight:300;
+  letter-spacing:0.04em; padding-top:3px;
+  line-height:1.5;
+}
+.exp-body {}
+.exp-role {
+  font-size:17px; font-weight:500; color:var(--ink);
+  margin-bottom:4px; line-height:1.3;
+}
+.exp-org {
+  font-size:13px; color:var(--accent); font-weight:400;
+  margin-bottom:16px;
+}
+.exp-bullets {
+  list-style:none; display:flex; flex-direction:column; gap:6px;
+  margin-bottom:16px;
+}
+.exp-bullets li {
+  font-size:14px; color:var(--ink3); line-height:1.6;
+  font-weight:300; padding-left:16px; position:relative;
+}
+.exp-bullets li::before {
+  content:'—'; position:absolute; left:0;
+  color:var(--border-mid); font-size:12px;
+}
+.exp-bullets li strong { color:var(--ink); font-weight:500; }
+.exp-kpis { display:flex; gap:6px; flex-wrap:wrap; }
+.exp-kpi {
+  font-family:var(--font-mono); font-size:10px; font-weight:400;
+  padding:3px 10px; border-radius:99px;
+  background:var(--off); color:var(--ink3);
+  border:1px solid var(--border); letter-spacing:0.03em;
+}
+
+/* ── PUBLICATIONS ────────────────────────────────────────── */
+.pub-list { display:flex; flex-direction:column; gap:24px; }
+.pub-card {
+  background:var(--white); border:1px solid var(--border);
+  border-radius:var(--r-lg); padding:32px 36px;
+  box-shadow:var(--shadow-sm);
+  transition:all 0.25s var(--ease);
+  position:relative; overflow:hidden;
+}
+.pub-card::before {
+  content:''; position:absolute; left:0; top:0; bottom:0;
+  width:3px; background:var(--accent);
+}
+.pub-card:hover { box-shadow:var(--shadow); transform:translateY(-2px); }
+.pub-meta {
+  display:flex; align-items:center; gap:12px;
+  margin-bottom:12px;
+}
+.pub-year {
+  font-family:var(--font-mono); font-size:11px;
+  color:var(--ink4); font-weight:300;
+}
+.pub-badge {
+  font-size:10px; font-weight:500; letter-spacing:0.04em;
+  padding:2px 9px; border-radius:99px;
+  text-transform:uppercase;
+}
+.pub-b-report { background:var(--accent-light); color:var(--accent); }
+.pub-b-wp { background:var(--amber-light); color:var(--amber); }
+.pub-title-text {
+  font-size:17px; font-weight:500; color:var(--ink);
+  line-height:1.35; margin-bottom:8px;
+}
+.pub-authors-text {
+  font-size:13px; color:var(--ink3); font-weight:300;
+  font-style:italic; margin-bottom:12px;
+}
+.pub-authors-text strong { color:var(--ink); font-style:normal; font-weight:500; }
+.pub-abstract-text {
+  font-size:13px; color:var(--ink4); line-height:1.65;
+  margin-bottom:16px; font-weight:300;
+}
+.pub-footer-row {
+  display:flex; align-items:center; gap:12px;
+  flex-wrap:wrap;
+}
+.pub-pages {
+  font-family:var(--font-mono); font-size:11px; color:var(--ink4);
+}
+.pub-link-btn {
+  margin-left:auto; font-size:12px; color:var(--accent);
+  font-weight:500; display:flex; align-items:center; gap:4px;
+  transition:gap 0.2s;
+}
+.pub-link-btn:hover { gap:8px; }
+
+/* ── CONTACT ─────────────────────────────────────────────── */
+.contact-grid {
+  display:grid; grid-template-columns:1fr 1fr;
+  gap:80px; align-items:start;
+}
+.contact-info-col {}
+.contact-h {
+  font-family:var(--font-serif);
+  font-size:clamp(28px,4vw,48px);
+  font-weight:400; color:var(--ink);
+  line-height:1.1; margin-bottom:20px;
+}
+.contact-h em { font-style:italic; color:var(--ink3); }
+.contact-sub {
+  font-size:15px; color:var(--ink3); line-height:1.7;
+  font-weight:300; margin-bottom:36px;
+}
+.contact-links-list { display:flex; flex-direction:column; gap:1px; border-radius:var(--r); overflow:hidden; border:1px solid var(--border); background:var(--border); }
+.contact-link-row {
+  display:flex; align-items:center; gap:14px;
+  padding:14px 18px; background:var(--white);
+  text-decoration:none; transition:background 0.15s;
+}
+.contact-link-row:hover { background:var(--off); }
+.cl-dot {
+  width:8px; height:8px; border-radius:50%;
+  background:var(--border-mid); flex-shrink:0;
+}
+.cl-label { font-size:11px; color:var(--ink4); font-weight:400; letter-spacing:0.04em; text-transform:uppercase; font-family:var(--font-mono); min-width:60px; }
+.cl-val { font-size:13px; color:var(--ink); font-weight:400; }
+
+.contact-form-col {}
+.form-field { margin-bottom:16px; }
+.form-label {
+  display:block; font-size:11px; font-weight:500;
+  letter-spacing:0.06em; text-transform:uppercase;
+  color:var(--ink4); margin-bottom:6px;
+  font-family:var(--font-mono);
+}
+.form-input, .form-textarea {
+  width:100%; padding:12px 16px;
+  border:1px solid var(--border-mid); border-radius:10px;
+  font-family:var(--font); font-size:14px; color:var(--ink);
+  background:var(--white); outline:none;
+  transition:border-color 0.2s, box-shadow 0.2s;
+}
+.form-input::placeholder, .form-textarea::placeholder { color:var(--ink4); }
+.form-input:focus, .form-textarea:focus {
+  border-color:var(--accent);
+  box-shadow:0 0 0 3px rgba(0,113,227,0.12);
+}
+.form-textarea { resize:vertical; min-height:110px; }
+.form-btn {
+  width:100%; padding:13px;
+  background:var(--ink); color:var(--white);
+  border-radius:10px; font-size:14px; font-weight:500;
+  letter-spacing:0.02em; transition:all 0.2s;
+}
+.form-btn:hover { background:var(--ink2); }
+.form-btn.ok { background:var(--green); }
+
+/* ── FOOTER ──────────────────────────────────────────────── */
+footer {
+  border-top:1px solid var(--border);
+  padding:24px max(24px,6vw);
+  display:flex; justify-content:space-between; align-items:center;
+  flex-wrap:wrap; gap:12px;
+  background:var(--off);
+}
+.footer-copy {
+  font-family:var(--font-mono); font-size:11px;
+  color:var(--ink4); font-weight:300;
+}
+.footer-links { display:flex; gap:20px; }
+.footer-links a { font-size:12px; color:var(--ink4); transition:color 0.2s; }
+.footer-links a:hover { color:var(--ink); }
+
+/* ── ANIMATIONS ──────────────────────────────────────────── */
+.fade-in {
+  opacity:0; transform:translateY(20px);
+  transition:opacity 0.6s var(--ease), transform 0.6s var(--ease);
+}
+.fade-in.visible { opacity:1; transform:translateY(0); }
+.fade-in.d1 { transition-delay:0.1s; }
+.fade-in.d2 { transition-delay:0.2s; }
+.fade-in.d3 { transition-delay:0.3s; }
+.fade-in.d4 { transition-delay:0.4s; }
+
+/* Hero entrance */
+@keyframes slideUp {
+  from { opacity:0; transform:translateY(24px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+.hero-available { animation:slideUp 0.7s var(--ease) 0.1s both; }
+.hero-headline  { animation:slideUp 0.7s var(--ease) 0.2s both; }
+.hero-sub       { animation:slideUp 0.7s var(--ease) 0.3s both; }
+.hero-stats     { animation:slideUp 0.7s var(--ease) 0.4s both; }
+.hero-btns      { animation:slideUp 0.7s var(--ease) 0.5s both; }
+.hero-photo-col { animation:slideUp 0.7s var(--ease) 0.35s both; }
+
+/* ── RESPONSIVE ──────────────────────────────────────────── */
+@media (max-width:1024px) {
+  .hero-content { grid-template-columns:1fr; gap:48px; }
+  .hero-photo-col { order:-1; align-items:flex-start; flex-direction:row; gap:20px; align-items:center; }
+  .hero-photo-frame { width:180px; height:220px; flex-shrink:0; }
+  .hero-photo-tags { display:none; }
+  .about-grid { grid-template-columns:1fr; }
+  .skills-columns { grid-template-columns:repeat(2,1fr); }
+  .contact-grid { grid-template-columns:1fr; gap:48px; }
+}
+@media (max-width:768px) {
+  .nav-links { display:none; }
+  .burger { display:flex; }
+  .nav-cv { display:none; }
+  .hero { padding-bottom:60px; }
+  .hero-headline { font-size:clamp(40px,10vw,64px); }
+  .hero-stats { gap:24px; }
+  .hero-stat .sv { font-size:28px; }
+  .section { padding:64px 20px; }
+  .section.bg-off { padding:64px 20px; }
+  .skills-columns { grid-template-columns:1fr; }
+  .project-item { grid-template-columns:1fr; gap:12px; }
+  .project-item::after { display:none; }
+  .project-meta { flex-direction:row; align-items:center; }
+  .exp-item { grid-template-columns:1fr; gap:12px; }
+  footer { flex-direction:column; align-items:flex-start; }
+}
+@media (max-width:480px) {
+  .hero-photo-col { flex-direction:column; align-items:flex-start; }
+  .hero-photo-frame { width:140px; height:170px; }
+  .hero-stats { flex-wrap:wrap; gap:20px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── NAV ────────────────────────────────────────────────── -->
+<nav class="nav" id="nav">
+  <a href="#hero" class="nav-logo">TYB<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#about" data-fr="À propos" data-en="About">À propos</a></li>
+    <li><a href="#skills" data-fr="Compétences" data-en="Skills">Compétences</a></li>
+    <li><a href="#projects" data-fr="Projets" data-en="Projects">Projets</a></li>
+    <li><a href="#experience" data-fr="Expériences" data-en="Experience">Expériences</a></li>
+    <li><a href="#publications" data-fr="Publications" data-en="Publications">Publications</a></li>
+    <li><a href="#contact" data-fr="Contact" data-en="Contact">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="lang-pill">
+      <button class="lang-btn active" onclick="setLang('fr')">FR</button>
+      <button class="lang-btn" onclick="setLang('en')">EN</button>
+    </div>
+    <a href="#contact" class="nav-cv" data-fr="Contact" data-en="Contact">Contact</a>
+    <div class="burger" id="burgerBtn" onclick="toggleMobile()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile nav -->
+<div class="mobile-nav" id="mobileNav">
+  <button class="mobile-close" onclick="toggleMobile()">✕</button>
+  <a href="#about" onclick="toggleMobile()" data-fr="À propos" data-en="About">À propos</a>
+  <a href="#skills" onclick="toggleMobile()" data-fr="Compétences" data-en="Skills">Compétences</a>
+  <a href="#projects" onclick="toggleMobile()" data-fr="Projets" data-en="Projects">Projets</a>
+  <a href="#experience" onclick="toggleMobile()" data-fr="Expériences" data-en="Experience">Expériences</a>
+  <a href="#publications" onclick="toggleMobile()" data-fr="Publications" data-en="Publications">Publications</a>
+  <a href="#contact" onclick="toggleMobile()" data-fr="Contact" data-en="Contact">Contact</a>
+</div>
+
+<!-- ── HERO ───────────────────────────────────────────────── -->
+<section class="hero" id="hero">
+  <div class="hero-available" data-fr="Disponible · Paris · CDI" data-en="Available · Paris · Permanent">Disponible · Paris · CDI</div>
+  <div class="hero-content">
+    <div class="hero-text">
+      <h1 class="hero-headline">
+       Yemelo<br><em>Bruel</em>
+      </h1>
+      <p class="hero-sub" data-fr="<strong>Économiste quantitatif & Data Analyst</strong> avec plus de 3 ans d'expérience en modélisation économétrique, conception d'observatoires statistiques et analyses décisionnelles pour des ministères, des organismes de recherche internationaux (CGIAR) et des organisations de l'économie sociale." data-en="<strong>Quantitative Economist & Data Analyst</strong>, 3 years of experience in econometric modelling, statistical observatory design and decision-support analytics for ministries, international research organisations (CGIAR) and social-economy bodies."><strong>Économiste quantitatif & Data Analyst</strong>, 4 ans d'expérience en modélisation économétrique, conception d'observatoires statistiques et analyses décisionnelles pour des ministères, des organismes de recherche internationaux (CGIAR) et des organisations de l'économie sociale.</p>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="sv">3+</div>
+          <div class="sl" data-fr="Années d'exp." data-en="Years exp.">Années d'exp.</div>
+        </div>
+        <div class="hero-stat">
+          <div class="sv">651k</div>
+          <div class="sl" data-fr="Observations" data-en="Observations">Observations</div>
+        </div>
+        <div class="hero-stat">
+          <div class="sv">9</div>
+          <div class="sl" data-fr="Pays couverts" data-en="Countries">Pays couverts</div>
+        </div>
+        <div class="hero-stat">
+          <div class="sv">2</div>
+          <div class="sl" data-fr="Publications" data-en="Publications">Publications</div>
+        </div>
+      </div>
+      <div class="hero-btns">
+        <a href="#projects" class="btn-dark" data-fr="Voir les projets" data-en="View Projects">Voir les projets</a>
+        <a href="#contact" class="btn-outline" data-fr="Me contacter" data-en="Get in touch">Me contacter</a>
+      </div>
+    </div>
+    <div class="hero-photo-col">
+      <div class="hero-photo-frame">
+        <img src="https://media.licdn.com/dms/image/v2/D4D03AQF0X_5ireoa2g/profile-displayphoto-shrink_400_400/B4DZOJckrdGUAg-/0/1733177789651?e=1776902400&v=beta&t=nObHz_IWE6NCmiCob8bW1BMsXWsFbUc3ozFVVVKwbgI" alt="Tchiofouo Yemelo Bruel" id="heroImg" crossorigin="anonymous">
+        <div class="overlay"></div>
+      </div>
+      <div class="hero-photo-tags">
+        <div class="photo-tag"><span class="pt-label" data-fr="Langues" data-en="Languages">Langues</span><span class="pt-val">FR · EN (C1)</span></div>
+        <div class="photo-tag"><span class="pt-label" data-fr="Disponibilité" data-en="Availability">Disponibilité</span><span class="pt-val" data-fr="Immédiate" data-en="Immediate">Immédiate</span></div>
+        <div class="photo-tag"><span class="pt-label" data-fr="Localisation" data-en="Location">Localisation</span><span class="pt-val">Paris, Île-de-France</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ABOUT ──────────────────────────────────────────────── -->
+<div class="section bg-off" id="about">
+  <div class="section-inner">
+    <div class="section-eyebrow fade-in" data-fr="À propos" data-en="About">À propos</div>
+    <h2 class="section-h fade-in d1" data-fr="Données complexes,<br><em>décisions claires</em>" data-en="Complex data,<br><em>clear decisions</em>">Données complexes,<br><em>décisions claires</em></h2>
+    <div class="about-grid">
+      <div class="about-text-col fade-in d2">
+        <p class="about-p" data-fr="Économiste quantitatif avec plus de <strong>4 ans d'expérience</strong> en modélisation économétrique avancée, conception d'<strong>observatoires statistiques</strong> et production d'analyses décisionnelles pour des ministères, des organismes de recherche internationaux et des organisations de l'économie sociale et médico-sociale." data-en="Quantitative economist with over <strong>4 years of experience</strong> in advanced econometric modelling, <strong>statistical observatory</strong> design, and decision-support analytics for ministries, international research organisations and social & medico-social economy bodies.">Économiste quantitatif avec plus de <strong>4 ans d'expérience</strong> en modélisation économétrique avancée, conception d'<strong>observatoires statistiques</strong> et production d'analyses décisionnelles pour des ministères, des organismes de recherche internationaux et des organisations de l'économie sociale et médico-sociale.</p>
+        <p class="about-p" data-fr="Expert dans la transformation de données multisources en <strong>indicateurs de conjoncture</strong>, projections macroéconomiques à court et moyen terme, et <strong>outils de plaidoyer</strong> à destination de décideurs publics et institutionnels. Maîtrise avancée de <strong>R</strong> et <strong>Stata</strong>. Bilingue français–anglais." data-en="Specialist in turning multi-source data into <strong>business cycle indicators</strong>, short and medium-term macroeconomic forecasts, and <strong>advocacy tools</strong> for public and institutional decision-makers. Advanced proficiency in <strong>R</strong> and <strong>Stata</strong>. Bilingual French–English.">Expert dans la transformation de données multisources en <strong>indicateurs de conjoncture</strong>, projections macroéconomiques à court et moyen terme, et <strong>outils de plaidoyer</strong> à destination de décideurs publics et institutionnels. Maîtrise avancée de <strong>R</strong> et <strong>Stata</strong>. Bilingue français–anglais.</p>
+        <p class="about-p" data-fr="Auteur de <strong>2 publications scientifiques</strong> dont un rapport technique de 73 pages (CIRAD, 2026) et un working paper soumis à comité de lecture international. Expérience multi-pays sur 9 pays d'Afrique subsaharienne et d'Amérique latine." data-en="Author of <strong>2 scientific publications</strong> including a 73-page technical report (CIRAD, 2026) and a working paper submitted to an international peer-reviewed journal. Multi-country experience across 9 countries in sub-Saharan Africa and Latin America.">Auteur de <strong>2 publications scientifiques</strong> dont un rapport technique de 73 pages (CIRAD, 2026) et un working paper soumis à comité de lecture international. Expérience multi-pays sur 9 pays d'Afrique subsaharienne et d'Amérique latine.</p>
+      </div>
+      <div class="about-cards-col fade-in d3">
+        <div class="kpi-list">
+          <div class="kpi-row"><span class="kr-label" data-fr="Observations modélisées" data-en="Modelled observations">Observations modélisées</span><span class="kr-val">651 798<small></small></span></div>
+          <div class="kpi-row"><span class="kr-label" data-fr="Pays couverts" data-en="Countries covered">Pays couverts</span><span class="kr-val">9<small> pays</small></span></div>
+          <div class="kpi-row"><span class="kr-label" data-fr="BDD sectorielles conçues" data-en="Sector databases designed">BDD sectorielles conçues</span><span class="kr-val">5<small></small></span></div>
+          <div class="kpi-row"><span class="kr-label" data-fr="Notes pour décideurs" data-en="Policy briefs">Notes pour décideurs</span><span class="kr-val">24<small> notes</small></span></div>
+          <div class="kpi-row"><span class="kr-label" data-fr="Écart moyen de prévision" data-en="Average forecast error">Écart moyen de prévision</span><span class="kr-val">&lt; 5<small>%</small></span></div>
+          <div class="kpi-row"><span class="kr-label" data-fr="Publications scientifiques" data-en="Scientific publications">Publications scientifiques</span><span class="kr-val">2<small></small></span></div>
+          <div class="kpi-row"><span class="kr-label" data-fr="Organisations CGIAR validantes" data-en="CGIAR validating orgs">Organisations CGIAR validantes</span><span class="kr-val">20+<small></small></span></div>
+          <div class="kpi-row"><span class="kr-label" data-fr="Taux de succès appels d'offres" data-en="Tender success rate">Taux de succès appels d'offres</span><span class="kr-val">67<small>%</small></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── SKILLS ─────────────────────────────────────────────── -->
+<div class="section" id="skills">
+  <div class="section-inner">
+    <div class="section-eyebrow fade-in" data-fr="Compétences" data-en="Skills">Compétences</div>
+    <h2 class="section-h fade-in d1" data-fr="Ce que je maîtrise,<br><em>en détail</em>" data-en="What I master,<br><em>in detail</em>">Ce que je maîtrise,<br><em>en détail</em></h2>
+    <p class="section-body fade-in d2" data-fr="Chaque domaine est une maîtrise opérationnelle prouvée par des livrables concrets, pas seulement une connaissance théorique." data-en="Each domain represents proven operational mastery through concrete deliverables, not just theoretical knowledge.">Chaque domaine est une maîtrise opérationnelle prouvée par des livrables concrets pas seulement une connaissance théorique.</p>
+
+    <div class="skills-columns">
+
+      <div class="skill-card fade-in">
+        <div class="skill-card-icon" style="background:#EFF6FF;"> </div>
+        <div class="skill-card-title" data-fr="Économétrie & Modélisation" data-en="Econometrics & Modelling">Économétrie & Modélisation</div>
+        <div class="skill-card-tools">R · Stata · EViews · Python</div>
+        <div class="skill-card-desc" data-fr="Régressions multivariées OLS/IV, modèles à effets fixes individuels et temporels (fixest), données de panel, tests de robustesse (Hausman, hétéroscédasticité, autocorrélation). Modélisation sur 651 798 observations pour publications peer-reviewed à l'Université de Trente." data-en="Multivariate OLS/IV regressions, individual and time fixed-effects models (fixest), panel data, robustness tests (Hausman, heteroskedasticity, autocorrelation). Modelling on 651,798 observations for peer-reviewed publications at the University of Trento.">Régressions multivariées OLS/IV, modèles à effets fixes individuels et temporels (fixest), données de panel, tests de robustesse (Hausman, hétéroscédasticité, autocorrélation). Modélisation sur 651 798 observations pour publications peer-reviewed à l'Université de Trente.</div>
+      </div>
+
+      <div class="skill-card fade-in d1">
+        <div class="skill-card-icon" style="background:#F0FDF4;"> </div>
+        <div class="skill-card-title" data-fr="Séries temporelles & Prévisions" data-en="Time Series & Forecasting">Séries temporelles & Prévisions</div>
+        <div class="skill-card-tools">R (forecast, tseries) · Python (statsmodels, pmdarima) · EViews</div>
+        <div class="skill-card-desc" data-fr="ARIMA, SARIMAX, lissage exponentiel Holt-Winters, sélection automatique de modèles (AIC/BIC), backtesting sur fenêtre glissante, intervalles de confiance 80–95%. Écart moyen de prévision inférieur à 5% sur 8 séries macroéconomiques au MINEPAT." data-en="ARIMA, SARIMAX, Holt-Winters exponential smoothing, automatic model selection (AIC/BIC), rolling-window backtesting, 80–95% confidence intervals. Average forecast error below 5% across 8 macroeconomic series at MINEPAT.">ARIMA, SARIMAX, lissage exponentiel Holt-Winters, sélection automatique de modèles (AIC/BIC), backtesting sur fenêtre glissante, intervalles de confiance 80–95%. Écart moyen de prévision inférieur à 5% sur 8 séries macroéconomiques au MINEPAT.</div>
+      </div>
+
+      <div class="skill-card fade-in d2">
+        <div class="skill-card-icon" style="background:#FFF7ED;"> </div>
+        <div class="skill-card-title" data-fr="Évaluation d'impact" data-en="Impact Evaluation">Évaluation d'impact</div>
+        <div class="skill-card-tools">R (did, fixest, MatchIt) · Stata</div>
+        <div class="skill-card-desc" data-fr="Méthodes quasi-expérimentales : Différences-en-Différences (DiD) avec tests de tendances parallèles, Score de Propension (PSM), variables instrumentales (IV). Évaluation de 3 politiques publiques nationales dont les résultats ont été intégrés aux rapports Banque mondiale et FMI." data-en="Quasi-experimental methods: Difference-in-Differences (DiD) with parallel trends tests, Propensity Score Matching (PSM), instrumental variables (IV). Evaluation of 3 national public policies with results integrated into World Bank and IMF reports.">Méthodes quasi-expérimentales : Différences-en-Différences (DiD) avec tests de tendances parallèles, Score de Propension (PSM), variables instrumentales (IV). Évaluation de 3 politiques publiques nationales dont les résultats ont été intégrés aux rapports Banque mondiale et FMI.</div>
+      </div>
+
+      <div class="skill-card fade-in d1">
+        <div class="skill-card-icon" style="background:#F5F3FF;"> </div>
+        <div class="skill-card-title" data-fr="Machine Learning" data-en="Machine Learning">Machine Learning</div>
+        <div class="skill-card-tools">Python (scikit-learn, XGBoost, SHAP) · R (caret, randomForest)</div>
+        <div class="skill-card-desc" data-fr="Random Forest et XGBoost supervisés avec hyperparameter tuning par cross-validation k-fold. SHAP values pour l'interprétabilité (XAI). Analyse coût-bénéfice par simulation Monte Carlo (10 000 simulations, indices de sensibilité Sobol). AUC 0.87 sur prédiction insécurité alimentaire (FIES Mali)." data-en="Supervised Random Forest and XGBoost with k-fold cross-validation hyperparameter tuning. SHAP values for interpretability (XAI). Cost-benefit analysis via Monte Carlo simulation (10,000 simulations, Sobol sensitivity indices). AUC 0.87 on food insecurity prediction (FIES Mali).">Random Forest et XGBoost supervisés avec hyperparameter tuning par cross-validation k-fold. SHAP values pour l'interprétabilité (XAI). Analyse coût-bénéfice par simulation Monte Carlo (10 000 simulations, indices de sensibilité Sobol). AUC 0.87 sur prédiction insécurité alimentaire (FIES Mali).</div>
+      </div>
+
+      <div class="skill-card fade-in d2">
+        <div class="skill-card-icon" style="background:#FFF1F2;"> </div>
+        <div class="skill-card-title" data-fr="Data visualisation & Reporting" data-en="Data Visualisation & Reporting">Data visualisation & Reporting</div>
+        <div class="skill-card-tools">Tableau · Power BI (DAX, Power Query) · ggplot2 · R Shiny · Excel avancé</div>
+        <div class="skill-card-desc" data-fr="Production de 4 tableaux de bord interactifs (Tableau, Power BI) pour restitutions à des bailleurs UE/AFD. Dashboard R Shiny croisant 5 BDD sectorielles avec export PDF automatisé. Calculs DAX avancés (time intelligence, YoY), Power Query (langage M), modèles en étoile." data-en="Produced 4 interactive dashboards (Tableau, Power BI) for EU/AFD funder presentations. R Shiny dashboard crossing 5 sector databases with automated PDF export. Advanced DAX calculations (time intelligence, YoY), Power Query (M language), star schema models.">Production de 4 tableaux de bord interactifs (Tableau, Power BI) pour restitutions à des bailleurs UE/AFD. Dashboard R Shiny croisant 5 BDD sectorielles avec export PDF automatisé. Calculs DAX avancés (time intelligence, YoY), Power Query (langage M), modèles en étoile.</div>
+      </div>
+
+      <div class="skill-card fade-in d3">
+        <div class="skill-card-icon" style="background:#F0FDF4;"> </div>
+        <div class="skill-card-title" data-fr="Gouvernance & Pipelines de données" data-en="Data Governance & Pipelines">Gouvernance & Pipelines de données</div>
+        <div class="skill-card-tools">R · Python (pandas) · SQL · SurveyCTO · KoBoToolbox · ODK</div>
+        <div class="skill-card-desc" data-fr="Conception et gestion de 5 BDD socioéconomiques sectorielles. Pipeline multi-pays end-to-end (9 pays, 15 000+ observations) : collecte SurveyCTO, nettoyage programmatique, détection d'outliers, imputation MICE, validation croisée, documentation métadonnées. Taux d'erreur ramené à moins de 2%." data-en="Design and management of 5 sector socioeconomic databases. End-to-end multi-country pipeline (9 countries, 15,000+ observations): SurveyCTO collection, programmatic cleaning, outlier detection, MICE imputation, cross-validation, metadata documentation. Error rate reduced below 2%.">Conception et gestion de 5 BDD socioéconomiques sectorielles. Pipeline multi-pays end-to-end (9 pays, 15 000+ observations) : collecte SurveyCTO, nettoyage programmatique, détection d'outliers, imputation MICE, validation croisée, documentation métadonnées. Taux d'erreur ramené à moins de 2%.</div>
+      </div>
+
+    </div>
+
+    <!-- Methods pills -->
+    <div class="methods-grid fade-in d2">
+      <span class="method-pill featured">R (avancé)</span>
+      <span class="method-pill featured">Stata (avancé)</span>
+      <span class="method-pill">Python</span>
+      <span class="method-pill">SQL</span>
+      <span class="method-pill">Power BI</span>
+      <span class="method-pill">Tableau</span>
+      <span class="method-pill">EViews</span>
+      <span class="method-pill">ggplot2</span>
+      <span class="method-pill">ARIMA / SARIMAX</span>
+      <span class="method-pill">DiD</span>
+      <span class="method-pill">PSM</span>
+      <span class="method-pill">Random Forest</span>
+      <span class="method-pill">XGBoost</span>
+      <span class="method-pill">SHAP</span>
+      <span class="method-pill">Monte Carlo</span>
+      <span class="method-pill">QGIS</span>
+      <span class="method-pill">ArcGIS</span>
+      <span class="method-pill">SurveyCTO</span>
+      <span class="method-pill">KoBoToolbox</span>
+      <span class="method-pill">SAS</span>
+      <span class="method-pill">SPSS</span>
+      <span class="method-pill">R Shiny</span>
+      <span class="method-pill">Git</span>
+    </div>
+  </div>
+</div>
+
+<!-- ── PROJECTS ────────────────────────────────────────────── -->
+<div class="section bg-off" id="projects">
+  <div class="section-inner">
+    <div class="section-eyebrow fade-in" data-fr="Projets" data-en="Projects">Projets</div>
+    <h2 class="section-h fade-in d1" data-fr="Projets &<br><em>réalisations</em>" data-en="Projects &<br><em>achievements</em>">Projets &<br><em>réalisations</em></h2>
+    <p class="section-body fade-in d2" data-fr="Construits sur données réelles : économétrie appliquée, prévisions, évaluation d'impact, machine learning." data-en="Built on real data : applied econometrics, forecasting, impact evaluation, machine learning.">Construits sur données réelles - économétrie appliquée, prévisions, évaluation d'impact, machine learning.</p>
+
+    <div class="project-filters fade-in d2">
+      <button class="pf-btn active" data-filter="all" data-fr="Tous" data-en="All">Tous</button>
+      <button class="pf-btn" data-filter="R">R</button>
+      <button class="pf-btn" data-filter="Python">Python</button>
+      <button class="pf-btn" data-filter="Stata">Stata</button>
+      <button class="pf-btn" data-filter="ML" data-fr="Machine Learning" data-en="Machine Learning">Machine Learning</button>
+      <button class="pf-btn" data-filter="Macro" data-fr="Macro" data-en="Macro">Macro</button>
+      <button class="pf-btn" data-filter="Econometrie" data-fr="Économétrie" data-en="Econometrics">Économétrie</button>
+      <button class="pf-btn" data-filter="SIG">SIG</button>
+    </div>
+
+    <div class="projects-list fade-in d3">
+
+      <div class="project-item" data-tags="R Stata Python Econometrie" onclick="window.open('https://github.com/tchiofoubruel-prog/Research-Assistant-Sample-Codes','_blank')">
+        <div class="project-num">01</div>
+        <div class="project-info">
+          <div class="project-name" data-fr="Research Assistant : Codes économétriques multi-langages" data-en="Research Assistant : Multi-language econometric codes">Research Assistant : Codes économétriques multi-langages</div>
+          <div class="project-desc-short" data-fr="LWH Living Wage (Stata), FIES Mali (R), PCA environnement (R), modélisation Python. Codes de recherche appliquée pour publications académiques." data-en="LWH Living Wage (Stata), FIES Mali (R), PCA environment (R), Python modelling. Applied research code for academic publications.">LWH Living Wage (Stata), FIES Mali (R), PCA environnement (R), modélisation Python. Codes de recherche appliquée pour publications académiques.</div>
+          <div class="project-tags"><span class="ptag">R</span><span class="ptag">Stata</span><span class="ptag">Python</span><span class="ptag">Jupyter</span></div>
+        </div>
+        <div class="project-meta">
+          <span class="project-level-badge lvl-advanced" data-fr="Avancé" data-en="Advanced">Avancé</span>
+          <span class="project-kpi">5 scripts</span>
+        </div>
+      </div>
+
+      <div class="project-item" data-tags="R Econometrie Macro" onclick="window.open('https://github.com/tchiofoubruel-prog','_blank')">
+        <div class="project-num">02</div>
+        <div class="project-info">
+          <div class="project-name" data-fr="Observatoire socioéconomique interactif : R Shiny" data-en="Interactive Socioeconomic Observatory : R Shiny">Observatoire socioéconomique interactif - R Shiny</div>
+          <div class="project-desc-short" data-fr="Dashboard R Shiny croisant 5 BDD sectorielles, 12 indicateurs auto-générés, export PDF mensuel automatisé. Réduction du temps de reporting de 70%." data-en="R Shiny dashboard crossing 5 sector databases, 12 auto-generated indicators, automated monthly PDF export. 70% reduction in reporting time.">Dashboard R Shiny croisant 5 BDD sectorielles, 12 indicateurs auto-générés, export PDF mensuel automatisé. Réduction du temps de reporting de 70%.</div>
+          <div class="project-tags"><span class="ptag">R</span><span class="ptag">Shiny</span><span class="ptag">ggplot2</span><span class="ptag">RMarkdown</span></div>
+        </div>
+        <div class="project-meta">
+          <span class="project-level-badge lvl-inter" data-fr="Intermédiaire" data-en="Intermediate">Intermédiaire</span>
+          <span class="project-kpi">−70% reporting</span>
+        </div>
+      </div>
+
+      <div class="project-item" data-tags="R Python Macro Econometrie" onclick="window.open('https://github.com/tchiofoubruel-prog','_blank')">
+        <div class="project-num">03</div>
+        <div class="project-info">
+          <div class="project-name" data-fr="Prévisions macroéconomiques - ARIMA / SARIMAX" data-en="Macroeconomic Forecasting - ARIMA / SARIMAX">Prévisions macroéconomiques - ARIMA / SARIMAX</div>
+          <div class="project-desc-short" data-fr="8 séries temporelles (PIB, inflation, chômage) avec sélection automatique AIC/BIC, backtesting sur fenêtre glissante. Écart moyen de prévision inférieur à 5%." data-en="8 time series (GDP, inflation, unemployment) with automatic AIC/BIC selection, rolling-window backtesting. Average forecast error below 5%.">8 séries temporelles (PIB, inflation, chômage) avec sélection automatique AIC/BIC, backtesting sur fenêtre glissante. Écart moyen de prévision inférieur à 5%.</div>
+          <div class="project-tags"><span class="ptag">R</span><span class="ptag">Python</span><span class="ptag">ARIMA</span><span class="ptag">SARIMAX</span></div>
+        </div>
+        <div class="project-meta">
+          <span class="project-level-badge lvl-inter" data-fr="Intermédiaire+" data-en="Intermediate+">Intermédiaire+</span>
+          <span class="project-kpi">&lt;5% erreur</span>
+        </div>
+      </div>
+
+      <div class="project-item" data-tags="R Stata Econometrie" onclick="window.open('https://github.com/tchiofoubruel-prog','_blank')">
+        <div class="project-num">04</div>
+        <div class="project-info">
+          <div class="project-name" data-fr="Évaluation d'impact DiD - Politique de couverture sociale" data-en="DiD Impact Evaluation - Social Coverage Policy">Évaluation d'impact DiD - Politique de couverture sociale</div>
+          <div class="project-desc-short" data-fr="Effet causal sur 651 798 observations. Tests de tendances parallèles, spécifications alternatives, analyse de robustesse complète. Résultats transmis Banque mondiale & FMI." data-en="Causal effect on 651,798 observations. Parallel trends tests, alternative specifications, full robustness analysis. Results transmitted to World Bank & IMF.">Effet causal sur 651 798 observations. Tests de tendances parallèles, spécifications alternatives, analyse de robustesse complète. Résultats transmis Banque mondiale & FMI.</div>
+          <div class="project-tags"><span class="ptag">R</span><span class="ptag">Stata</span><span class="ptag">fixest</span><span class="ptag">DiD</span><span class="ptag">PSM</span></div>
+        </div>
+        <div class="project-meta">
+          <span class="project-level-badge lvl-advanced" data-fr="Avancé" data-en="Advanced">Avancé</span>
+          <span class="project-kpi">651 798 obs.</span>
+        </div>
+      </div>
+
+      <div class="project-item" data-tags="R Python SIG Econometrie" onclick="window.open('https://github.com/tchiofoubruel-prog','_blank')">
+        <div class="project-num">05</div>
+        <div class="project-info">
+          <div class="project-name" data-fr="Pipeline de données multi-pays end-to-end" data-en="End-to-end Multi-country Data Pipeline">Pipeline de données multi-pays end-to-end</div>
+          <div class="project-desc-short" data-fr="9 pays, 15 000+ observations : collecte SurveyCTO, nettoyage programmatique, imputation MICE, documentation ISO. Taux d'erreur de saisie réduit à moins de 2%." data-en="9 countries, 15,000+ observations: SurveyCTO collection, programmatic cleaning, MICE imputation, ISO documentation. Data entry error rate reduced below 2%.">9 pays, 15 000+ observations : collecte SurveyCTO, nettoyage programmatique, imputation MICE, documentation ISO. Taux d'erreur de saisie réduit à moins de 2%.</div>
+          <div class="project-tags"><span class="ptag">R</span><span class="ptag">Python</span><span class="ptag">SQL</span><span class="ptag">SurveyCTO</span></div>
+        </div>
+        <div class="project-meta">
+          <span class="project-level-badge lvl-advanced" data-fr="Avancé" data-en="Advanced">Avancé</span>
+          <span class="project-kpi">&lt;2% erreur</span>
+        </div>
+      </div>
+
+      <div class="project-item" data-tags="Python ML Econometrie" onclick="window.open('https://github.com/tchiofoubruel-prog','_blank')">
+        <div class="project-num">06</div>
+        <div class="project-info">
+          <div class="project-name" data-fr="ML prédictif - Insécurité alimentaire (FIES Mali)" data-en="Predictive ML - Food Insecurity (FIES Mali)">ML prédictif - Insécurité alimentaire (FIES Mali)</div>
+          <div class="project-desc-short" data-fr="Random Forest + XGBoost avec hyperparameter tuning CV. SHAP values pour interprétabilité (XAI). Comparaison vs baseline économétrique. AUC 0.87." data-en="Random Forest + XGBoost with CV hyperparameter tuning. SHAP values for interpretability (XAI). Comparison vs econometric baseline. AUC 0.87.">Random Forest + XGBoost avec hyperparameter tuning CV. SHAP values pour interprétabilité (XAI). Comparaison vs baseline économétrique. AUC 0.87.</div>
+          <div class="project-tags"><span class="ptag">Python</span><span class="ptag">XGBoost</span><span class="ptag">SHAP</span><span class="ptag">R</span></div>
+        </div>
+        <div class="project-meta">
+          <span class="project-level-badge lvl-expert" data-fr="Expert" data-en="Expert">Expert</span>
+          <span class="project-kpi">AUC 0.87</span>
+        </div>
+      </div>
+
+      <div class="project-item" data-tags="R Python Macro ML" onclick="window.open('https://github.com/tchiofoubruel-prog','_blank')">
+        <div class="project-num">07</div>
+        <div class="project-info">
+          <div class="project-name" data-fr="Monte Carlo : Coût-bénéfice subventions agricoles" data-en="Monte Carlo Agricultural Subsidy Cost-Benefit">Monte Carlo  Coût-bénéfice subventions agricoles</div>
+          <div class="project-desc-short" data-fr="10 000 simulations, 12 paramètres incertains, indices de sensibilité Sobol, distributions VAN et TRI. Résultats présentés à 20+ organisations membres du CGIAR." data-en="10,000 simulations, 12 uncertain parameters, Sobol sensitivity indices, NPV and IRR distributions. Results presented to 20+ CGIAR member organisations.">10 000 simulations, 12 paramètres incertains, indices de sensibilité Sobol, distributions VAN et TRI. Résultats présentés à 20+ organisations membres du CGIAR.</div>
+          <div class="project-tags"><span class="ptag">R</span><span class="ptag">Python</span><span class="ptag">SALib</span><span class="ptag">Monte Carlo</span></div>
+        </div>
+        <div class="project-meta">
+          <span class="project-level-badge lvl-expert" data-fr="Expert" data-en="Expert">Expert</span>
+          <span class="project-kpi">10 000 simul.</span>
+        </div>
+      </div>
+
+      <div class="project-item" data-tags="R SIG" onclick="window.open('https://github.com/tchiofoubruel-prog','_blank')">
+        <div class="project-num">08</div>
+        <div class="project-info">
+          <div class="project-name" data-fr="Cartographie thématique & Analyse spatiale" data-en="Thematic Mapping & Spatial Analysis">Cartographie thématique & Analyse spatiale</div>
+          <div class="project-desc-short" data-fr="12 cartographies thématiques sous QGIS sur 4 territoires. Indicateurs géolocalisés, analyse spatiale économique, rapports décisionnels pour élus et partenaires publics." data-en="12 thematic maps under QGIS across 4 territories. Geolocated indicators, spatial economic analysis, decision reports for elected officials and public partners.">12 cartographies thématiques sous QGIS sur 4 territoires. Indicateurs géolocalisés, analyse spatiale économique, rapports décisionnels pour élus et partenaires publics.</div>
+          <div class="project-tags"><span class="ptag">QGIS</span><span class="ptag">ArcGIS</span><span class="ptag">R</span><span class="ptag">SIG</span></div>
+        </div>
+        <div class="project-meta">
+          <span class="project-level-badge lvl-advanced" data-fr="Avancé" data-en="Advanced">Avancé</span>
+          <span class="project-kpi">12 cartos.</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ── EXPERIENCE ─────────────────────────────────────────── -->
+<div class="section" id="experience">
+  <div class="section-inner">
+    <div class="section-eyebrow fade-in" data-fr="Expériences" data-en="Experience">Expériences</div>
+    <h2 class="section-h fade-in d1" data-fr="Parcours<br><em>professionnel</em>" data-en="Professional<br><em>journey</em>">Parcours<br><em>professionnel</em></h2>
+    <div class="exp-items">
+
+      <div class="exp-item fade-in">
+        <div class="exp-date">Oct 2025<br>Mar 2026<br><br>ELAN Groupe<br>Île de la Réunion</div>
+        <div class="exp-body">
+          <div class="exp-role" data-fr="Chargé d'études statistiques" data-en="Statistical Studies Officer">Chargé d'études statistiques</div>
+          <div class="exp-org" data-fr="Données socioéconomiques · SIG · Impact territorial" data-en="Socioeconomic data · GIS · Territorial impact">Données socioéconomiques · SIG · Impact territorial</div>
+          <ul class="exp-bullets">
+            <li data-fr="Automatisation de <strong>pipelines de données multisources</strong> sous R → réduction du temps de traitement de <strong>30%</strong>" data-en="Automated <strong>multi-source data pipelines</strong> in R → <strong>30%</strong> reduction in processing time">Automatisation de <strong>pipelines de données multisources</strong> sous R → réduction du temps de traitement de <strong>30%</strong></li>
+            <li data-fr="Livraison de <strong>6 études socioéconomiques quantitatives</strong> à des clients institutionnels publics : analyses d'impact territorial et projections sectorielles" data-en="Delivered <strong>6 quantitative socio-economic studies</strong> to public institutional clients: territorial impact analyses and sector projections">Livraison de <strong>6 études socioéconomiques quantitatives</strong> à des clients institutionnels publics : analyses d'impact territorial et projections sectorielles</li>
+            <li data-fr="Pilotage cartographique QGIS sur <strong>4 territoires</strong>  production de <strong>12 cartographies thématiques</strong> intégrées aux rapports décisionnels" data-en="QGIS cartographic management across <strong>4 territories</strong> produced <strong>12 thematic maps</strong> integrated in decision reports">Pilotage cartographique QGIS sur <strong>4 territoires</strong>  production de <strong>12 cartographies thématiques</strong> intégrées aux rapports décisionnels</li>
+            <li data-fr="Rédaction de <strong>3 propositions techniques</strong> en réponse à des appels d'offres publics → <strong>2 retenues (67%)</strong>" data-en="Drafted <strong>3 technical proposals</strong> in response to public tenders → <strong>2 accepted (67%)</strong>">Rédaction de <strong>3 propositions techniques</strong> en réponse à des appels d'offres publics → <strong>2 retenues (67%)</strong></li>
+          </ul>
+          <div class="exp-kpis">
+            <span class="exp-kpi">−30% traitement</span>
+            <span class="exp-kpi">6 études</span>
+            <span class="exp-kpi">12 cartographies</span>
+            <span class="exp-kpi">67% succès AO</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-item fade-in">
+        <div class="exp-date">Mar 2025<br>Sep 2025<br><br>CIRAD / CGIAR<br>Montpellier</div>
+        <div class="exp-body">
+          <div class="exp-role" data-fr="Data Analyst : Évaluation économique internationale" data-en="Data Analyst : International Economic Evaluation">Data Analyst : Évaluation économique internationale</div>
+          <div class="exp-org" data-fr="Politiques publiques · Coût-bénéfice · Enquêtes multi-pays" data-en="Public policies · Cost-benefit · Multi-country surveys">Politiques publiques · Coût-bénéfice · Enquêtes multi-pays</div>
+          <ul class="exp-bullets">
+            <li data-fr="Pilotage bout-en-bout d'une enquête statistique sur <strong>9 pays</strong> (15 000+ observations) → taux d'erreur de saisie <strong>&lt; 2%</strong>" data-en="End-to-end management of a statistical survey across <strong>9 countries</strong> (15,000+ observations) → data entry error rate <strong>&lt; 2%</strong>">Pilotage bout-en-bout d'une enquête statistique sur <strong>9 pays</strong> (15 000+ observations) → taux d'erreur de saisie <strong>&lt; 2%</strong></li>
+            <li data-fr="Développement de <strong>3 modèles coût-bénéfice</strong> sous R validés par <strong>20+ organisations membres du CGIAR</strong>" data-en="Developed <strong>3 cost-benefit models</strong> in R validated by <strong>20+ CGIAR member organisations</strong>">Développement de <strong>3 modèles coût-bénéfice</strong> sous R validés par <strong>20+ organisations membres du CGIAR</strong></li>
+            <li data-fr="Production de <strong>4 tableaux de bord interactifs</strong> (Tableau, Power BI) pour bailleurs UE et AFD" data-en="Produced <strong>4 interactive dashboards</strong> (Tableau, Power BI) for EU and AFD funders">Production de <strong>4 tableaux de bord interactifs</strong> (Tableau, Power BI) pour bailleurs UE et AFD</li>
+            <li data-fr="Co-auteur de <strong>2 publications scientifiques</strong> : rapport technique 73 pages + working paper soumis à peer review international" data-en="Co-author of <strong>2 scientific publications</strong>: 73-page technical report + working paper submitted to international peer review">Co-auteur de <strong>2 publications scientifiques</strong> : rapport technique 73 pages + working paper soumis à peer review international</li>
+          </ul>
+          <div class="exp-kpis">
+            <span class="exp-kpi">9 pays</span>
+            <span class="exp-kpi">15 000+ obs.</span>
+            <span class="exp-kpi">20+ orgs CGIAR</span>
+            <span class="exp-kpi">2 publications</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-item fade-in">
+        <div class="exp-date">Avr 2021<br>Août 2023<br><br>MINEPAT<br>Yaoundé</div>
+        <div class="exp-body">
+          <div class="exp-role" data-fr="Économiste-Statisticien - Observatoire macroéconomique" data-en="Economist-Statistician : Macroeconomic Observatory">Économiste-Statisticien : Observatoire macroéconomique</div>
+          <div class="exp-org" data-fr="Ministère de l'Économie, de la Planification et de l'Aménagement du Territoire" data-en="Ministry of Economy, Planning and Territorial Development">Ministère de l'Économie, de la Planification et de l'Aménagement du Territoire</div>
+          <ul class="exp-bullets">
+            <li data-fr="Conception de <strong>5 bases de données socioéconomiques sectorielles</strong> - socle de l'observatoire statistique du ministère" data-en="Designed <strong>5 sector socioeconomic databases</strong> - backbone of the ministry's statistical observatory">Conception de <strong>5 bases de données socioéconomiques sectorielles</strong> - socle de l'observatoire statistique du ministère</li>
+            <li data-fr="Production mensuelle de <strong>4 indicateurs de conjoncture</strong> sur 2 ans et rédaction de <strong>24 notes de synthèse</strong> pour ministres, DG, Banque mondiale, FMI" data-en="Monthly production of <strong>4 business cycle indicators</strong> over 2 years and <strong>24 policy briefs</strong> for ministers, DGs, World Bank, IMF">Production mensuelle de <strong>4 indicateurs de conjoncture</strong> sur 2 ans et rédaction de <strong>24 notes de synthèse</strong> pour ministres, DG, Banque mondiale, FMI</li>
+            <li data-fr="Modélisation ARIMA/SARIMAX à court et moyen terme → écart moyen de prévision <strong>&lt; 5%</strong>" data-en="ARIMA/SARIMAX short- and medium-term modelling → average forecast error <strong>&lt; 5%</strong>">Modélisation ARIMA/SARIMAX à court et moyen terme → écart moyen de prévision <strong>&lt; 5%</strong></li>
+            <li data-fr="Évaluation d'impact de <strong>3 politiques publiques nationales</strong> (méthodes DiD et PSM) intégrée aux rapports BM et FMI" data-en="Impact evaluation of <strong>3 national public policies</strong> (DiD and PSM methods) integrated into WB and IMF reports">Évaluation d'impact de <strong>3 politiques publiques nationales</strong> (méthodes DiD et PSM) intégrée aux rapports BM et FMI</li>
+          </ul>
+          <div class="exp-kpis">
+            <span class="exp-kpi">5 BDD</span>
+            <span class="exp-kpi">24 notes</span>
+            <span class="exp-kpi">écart &lt;5%</span>
+            <span class="exp-kpi">BM + FMI</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-item fade-in">
+        <div class="exp-date">Mai 2024<br>Juil 2024<br><br>Università<br>di Trento · IT</div>
+        <div class="exp-body">
+          <div class="exp-role" data-fr="Économiste chercheur - Économétrie appliquée" data-en="Research Economist - Applied Econometrics">Économiste chercheur - Économétrie appliquée</div>
+          <div class="exp-org" data-fr="Microdonnées · Effets fixes · Peer review" data-en="Microdata · Fixed effects · Peer review">Microdonnées · Effets fixes · Peer review</div>
+          <ul class="exp-bullets">
+            <li data-fr="Modélisation économétrique sur <strong>651 798 et 236 476 observations</strong> : effets fixes individuels et temporels, tests de robustesse complets" data-en="Econometric modelling on <strong>651,798 and 236,476 observations</strong>: individual and time fixed effects, comprehensive robustness tests">Modélisation économétrique sur <strong>651 798 et 236 476 observations</strong> : effets fixes individuels et temporels, tests de robustesse complets</li>
+            <li data-fr="Optimisation des scripts R → <strong>réduction de 40% du temps de traitement</strong>" data-en="R script optimisation → <strong>40% reduction in processing time</strong>">Optimisation des scripts R → <strong>réduction de 40% du temps de traitement</strong></li>
+            <li data-fr="Contribution à <strong>1 article en économie du travail</strong> soumis à peer review dans une revue internationale classée" data-en="Contribution to <strong>1 labour economics article</strong> submitted to peer review in a ranked international journal">Contribution à <strong>1 article en économie du travail</strong> soumis à peer review dans une revue internationale classée</li>
+          </ul>
+          <div class="exp-kpis">
+            <span class="exp-kpi">651 798 obs.</span>
+            <span class="exp-kpi">-40% temps</span>
+            <span class="exp-kpi">peer review</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-item fade-in">
+        <div class="exp-date">Mai 2020<br>Oct 2020<br><br>INS<br>Yaoundé</div>
+        <div class="exp-body">
+          <div class="exp-role" data-fr="Statisticien - Enquêtes nationales" data-en="Statistician - National Surveys">Statisticien - Enquêtes nationales</div>
+          <div class="exp-org" data-fr="Institut National de la Statistique" data-en="National Institute of Statistics">Institut National de la Statistique</div>
+          <ul class="exp-bullets">
+            <li data-fr="Conception de <strong>2 questionnaires nationaux</strong> couvrant <strong>5 000+ ménages</strong> supervision de <strong>15 enquêteurs terrain</strong>" data-en="Designed <strong>2 national questionnaires</strong> covering <strong>5,000+ households</strong>  supervised <strong>15 field workers</strong>">Conception de <strong>2 questionnaires nationaux</strong> couvrant <strong>5 000+ ménages</strong>  supervision de <strong>15 enquêteurs terrain</strong></li>
+            <li data-fr="Structuration de <strong>80 000+ observations</strong> → données manquantes ramenées à <strong>&lt; 1,5%</strong>" data-en="Structured <strong>80,000+ observations</strong> → missing data reduced to <strong>&lt; 1.5%</strong>">Structuration de <strong>80 000+ observations</strong> → données manquantes ramenées à <strong>&lt; 1,5%</strong></li>
+            <li data-fr="Production de <strong>8 indicateurs officiels</strong> publiés dans les rapports statistiques nationaux de référence" data-en="Produced <strong>8 official indicators</strong> published in national reference statistical reports">Production de <strong>8 indicateurs officiels</strong> publiés dans les rapports statistiques nationaux de référence</li>
+          </ul>
+          <div class="exp-kpis">
+            <span class="exp-kpi">80 000+ obs.</span>
+            <span class="exp-kpi">&lt;1.5% manquantes</span>
+            <span class="exp-kpi">8 indicateurs</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ── PUBLICATIONS ────────────────────────────────────────── -->
+<div class="section bg-off" id="publications">
+  <div class="section-inner">
+    <div class="section-eyebrow fade-in" data-fr="Recherche" data-en="Research">Recherche</div>
+    <h2 class="section-h fade-in d1" data-fr="Publications<br><em>scientifiques</em>" data-en="Scientific<br><em>publications</em>">Publications<br><em>scientifiques</em></h2>
+    <div class="pub-list">
+      <div class="pub-card fade-in d2">
+        <div class="pub-meta">
+          <span class="pub-year">2026</span>
+          <span class="pub-badge pub-b-report" data-fr="Rapport technique" data-en="Technical report">Rapport technique</span>
+          <span class="pub-badge" style="background:var(--off);color:var(--ink4);">73 pages</span>
+          <span class="pub-badge" style="background:var(--off);color:var(--ink4);">CIRAD</span>
+        </div>
+        <div class="pub-title-text">Evaluating the public cost of pesticide subsidies: a lock-in effect on agroecology in tropical agriculture</div>
+        <div class="pub-authors-text"><strong>Tchiofouo Y.B.</strong>, Temple L., Tabsoba A.F.</div>
+        <div class="pub-abstract-text" data-fr="Analyse coût-bénéfice des subventions publiques aux pesticides dans 9 pays tropicaux à partir d'une enquête statistique originale (15 000+ observations). Modèles économétriques sous R. Mise en évidence d'un effet de verrouillage freinant la transition agroécologique." data-en="Cost-benefit analysis of public pesticide subsidies across 9 tropical countries using original survey data (15,000+ observations). Econometric models in R. Evidence of a lock-in effect hindering the agroecological transition.">Analyse coût-bénéfice des subventions publiques aux pesticides dans 9 pays tropicaux à partir d'une enquête statistique originale (15 000+ observations). Modèles économétriques sous R. Mise en évidence d'un effet de verrouillage freinant la transition agroécologique.</div>
+        <div class="pub-footer-row">
+          <span class="pub-pages" data-fr="CIRAD · 73 pp. · 2026" data-en="CIRAD · 73 pp. · 2026">CIRAD · 73 pp. · 2026</span>
+          <a href="https://publications.cirad.fr/une_notice.php?dk=616217" class="pub-link-btn" target="_blank" data-fr="Lire →" data-en="Read →">Lire →</a>
+        </div>
+      </div>
+
+      <div class="pub-card fade-in d3">
+        <div class="pub-meta">
+          <span class="pub-year">2025</span>
+          <span class="pub-badge pub-b-wp" data-fr="Working paper" data-en="Working paper">Working paper</span>
+          <span class="pub-badge" style="background:var(--off);color:var(--ink4);" data-fr="Peer review soumis" data-en="Peer review submitted">Peer review soumis</span>
+          <span class="pub-badge" style="background:var(--off);color:var(--ink4);">Forum Innovation</span>
+        </div>
+        <div class="pub-title-text">Institutional barriers to pesticide reduction through subsidies</div>
+        <div class="pub-authors-text">Temple L., <strong>Tchiofouo Y.B.</strong>, Jas N.</div>
+        <div class="pub-abstract-text" data-fr="Analyse des freins institutionnels à la réduction des intrants chimiques subventionnés en agriculture tropicale. Approche comparative multi-pays, modélisation des mécanismes de résistance au changement politique." data-en="Analysis of institutional barriers to reducing subsidised chemical inputs in tropical agriculture. Multi-country comparative approach, modelling of policy change resistance mechanisms.">Analyse des freins institutionnels à la réduction des intrants chimiques subventionnés en agriculture tropicale. Approche comparative multi-pays, modélisation des mécanismes de résistance au changement politique.</div>
+        <div class="pub-footer-row">
+          <span class="pub-pages" data-fr="Forum Innovation · Soumis · 2025" data-en="Forum Innovation · Submitted · 2025">Forum Innovation · Soumis · 2025</span>
+          <a href="https://shs.cairn.info/revue-innovations-2025-HS1-page-54?lang=fr" class="pub-link-btn" target="_blank" data-fr="Lire →" data-en="Read →">Lire →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── CONTACT ─────────────────────────────────────────────── -->
+<div class="section" id="contact">
+  <div class="section-inner">
+    <div class="section-eyebrow fade-in" data-fr="Contact" data-en="Contact">Contact</div>
+    <div class="contact-grid">
+      <div class="contact-info-col fade-in d1">
+        <h2 class="contact-h" data-fr="Travaillons<br><em>ensemble.</em>" data-en="Let's work<br><em>together.</em>">Travaillons<br><em>ensemble.</em></h2>
+        <p class="contact-sub" data-fr="Disponible immédiatement pour un CDI à Paris ou en Île-de-France. Ouvert aux missions de recherche, organisations internationales et postes de chargé d'études statistiques." data-en="Immediately available for a permanent position in Paris or Île-de-France. Open to research assignments, international organisations and statistical studies officer positions.">Disponible immédiatement pour un CDI à Paris ou en Île-de-France. Ouvert aux missions de recherche, organisations internationales et postes de chargé d'études statistiques.</p>
+        <div class="contact-links-list">
+          <a href="mailto:tchiofoubruel@gmail.com" class="contact-link-row">
+            <div class="cl-dot" style="background:#0071E3;"></div>
+            <span class="cl-label">Email</span>
+            <span class="cl-val">tchiofoubruel@gmail.com</span>
+          </a>
+          <a href="https://github.com/tchiofoubruel-prog" class="contact-link-row" target="_blank">
+            <div class="cl-dot" style="background:#1D1D1F;"></div>
+            <span class="cl-label">GitHub</span>
+            <span class="cl-val">tchiofoubruel-prog</span>
+          </a>
+          <a href="https://www.linkedin.com/in/bruel-tchiofouo-yemelo-7295a7190/" class="contact-link-row" target="_blank">
+            <div class="cl-dot" style="background:#0A66C2;"></div>
+            <span class="cl-label">LinkedIn</span>
+            <span class="cl-val">bruel-tchiofouo-yemelo</span>
+          </a>
+          <div class="contact-link-row">
+            <div class="cl-dot" style="background:#28A745;"></div>
+            <span class="cl-label" data-fr="Lieu" data-en="Location">Lieu</span>
+            <span class="cl-val">Paris, Île-de-France</span>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form-col fade-in d2">
+        <div class="form-field">
+          <label class="form-label" data-fr="Nom complet" data-en="Full name">Nom complet</label>
+          <input class="form-input" type="text" id="fName" placeholder="Jean Dupont">
+        </div>
+        <div class="form-field">
+          <label class="form-label" data-fr="Adresse email" data-en="Email address">Adresse email</label>
+          <input class="form-input" type="email" id="fEmail" placeholder="jean@organisation.fr">
+        </div>
+        <div class="form-field">
+          <label class="form-label" data-fr="Message" data-en="Message">Message</label>
+          <textarea class="form-textarea" id="fMsg" data-fr-ph="Bonjour, je souhaite vous contacter au sujet de..." data-en-ph="Hello, I'd like to get in touch regarding..." placeholder="Bonjour, je souhaite vous contacter au sujet de..."></textarea>
+        </div>
+        <button class="form-btn" id="fBtn" onclick="sendForm()" data-fr="Envoyer le message" data-en="Send message">Envoyer le message</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── FOOTER ─────────────────────────────────────────────── -->
+<footer>
+  <div class="footer-copy" data-fr="© 2026 Tchiofouo Yemelo Bruel · Économiste quantitatif · Paris" data-en="© 2026 Tchiofouo Yemelo Bruel · Quantitative Economist · Paris">© 2026 Tchiofouo Yemelo Bruel · Économiste quantitatif · Paris</div>
+  <div class="footer-links">
+    <a href="#hero" data-fr="Haut de page" data-en="Back to top">↑ Haut</a>
+    <a href="https://github.com/tchiofoubruel-prog" target="_blank">GitHub</a>
+    <a href="mailto:tchiofoubruel@gmail.com">Email</a>
+  </div>
+</footer>
+
+<script>
+/* ── LANG ──────────────────────────────────────────── */
+let lang = localStorage.getItem('lang') || 'fr';
+
+function setLang(l) {
+  lang = l;
+  localStorage.setItem('lang', l);
+  document.querySelectorAll('.lang-btn').forEach(b =>
+    b.classList.toggle('active', b.textContent.trim() === l.toUpperCase())
+  );
+  document.querySelectorAll('[data-fr]').forEach(el => {
+    const t = l === 'fr' ? el.dataset.fr : el.dataset.en;
+    if (!t) return;
+    if (el.innerHTML.includes('<')) el.innerHTML = t;
+    else el.textContent = t;
+  });
+  document.querySelectorAll('[data-fr-ph]').forEach(el => {
+    el.placeholder = l === 'fr' ? el.dataset.frPh : el.dataset.enPh;
+  });
+}
+if (lang === 'en') setLang('en');
+
+/* ── MOBILE NAV ────────────────────────────────────── */
+function toggleMobile() {
+  document.getElementById('mobileNav').classList.toggle('open');
+}
+
+/* ── INTERSECTION OBSERVER ─────────────────────────── */
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) e.target.classList.add('visible');
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.fade-in').forEach(el => io.observe(el));
+
+/* ── PROJECT FILTER ────────────────────────────────── */
+document.querySelectorAll('.pf-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.pf-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const f = btn.dataset.filter;
+    document.querySelectorAll('.project-item').forEach(item => {
+      const tags = item.dataset.tags || '';
+      item.classList.toggle('hidden', f !== 'all' && !tags.includes(f));
+    });
+  });
+});
+
+/* ── FORM ──────────────────────────────────────────── */
+function sendForm() {
+  const btn = document.getElementById('fBtn');
+  const n = document.getElementById('fName').value.trim();
+  const e = document.getElementById('fEmail').value.trim();
+  const m = document.getElementById('fMsg').value.trim();
+  if (!n || !e || !m) {
+    btn.style.background = '#dc3545';
+    btn.textContent = lang === 'fr' ? 'Remplissez tous les champs' : 'Please fill all fields';
+    setTimeout(() => {
+      btn.style.background = '';
+      btn.textContent = lang === 'fr' ? 'Envoyer le message' : 'Send message';
+    }, 2200);
+    return;
+  }
+  btn.classList.add('ok');
+  btn.textContent = lang === 'fr' ? '✓ Message envoyé' : '✓ Message sent';
+  setTimeout(() => {
+    btn.classList.remove('ok');
+    btn.textContent = lang === 'fr' ? 'Envoyer le message' : 'Send message';
+  }, 3000);
+}
+</script>
+</body>
+</html>
