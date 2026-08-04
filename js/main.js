@@ -23,8 +23,8 @@
   'use strict';
 
   const TITLES = {
-    fr: 'Bruel Tchiofouo Yemelo — Économiste Quantitatif & Data Analyst',
-    en: 'Bruel Tchiofouo Yemelo — Quantitative Economist & Data Analyst'
+    fr: 'Bruel Tchiofouo Yemelo — Économiste, Ingénieur de projet & Data Scientist',
+    en: 'Bruel Tchiofouo Yemelo — Economist, Project Engineer & Data Scientist'
   };
 
   /* ── LANG ──────────────────────────────────────────── */
