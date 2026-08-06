@@ -42,11 +42,7 @@ img { display:block; max-width:100%; }
 button { font-family:var(--font); cursor:pointer; border:none; background:none; }
 svg { display:block; }
 
-/* ── ACCESSIBILITY: focus & skip-link ───────────────────────
-   The original site had no visible focus states, which made it
-   unusable via keyboard alone (WCAG 2.4.7). Every interactive
-   element now gets a clear, high-contrast focus ring, and a
-   skip-link lets keyboard/screen-reader users bypass the nav. */
+/* ── ACCESSIBILITY: focus & skip-link (WCAG 2.4.7) ───────── */
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
@@ -129,11 +125,6 @@ svg { display:block; }
 /* Mobile menu */
 .mobile-nav {
   display:none; position:fixed; inset:0; z-index:950;
-  /* z-index sits ABOVE .nav (900): the original had this at 800, so the
-     fixed nav bar's burger button — never itself hidden while the
-     overlay is open — stacked on top of the overlay at almost the same
-     top-right screen position as its own close button, silently
-     stealing every click meant for "close". */
   background:rgba(255,255,255,0.97);
   backdrop-filter:blur(20px);
   flex-direction:column; align-items:center; justify-content:center;
@@ -399,29 +390,14 @@ svg { display:block; }
   border-color:var(--ink);
 }
 
-/* ── PROJECTS ────────────────────────────────────────────── */
-.project-filters {
-  display:flex; gap:6px; flex-wrap:wrap; margin-bottom:40px;
-}
-.pf-btn {
-  font-size:12px; font-weight:400; letter-spacing:0.02em;
-  padding:6px 16px; border-radius:99px;
-  border:1px solid var(--border);
-  color:var(--ink3); background:var(--white);
-  transition:all 0.2s;
-}
-.pf-btn:hover { border-color:var(--ink); color:var(--ink); }
-.pf-btn[aria-pressed="true"] { background:var(--ink); color:var(--white); border-color:var(--ink); }
 
+/* ── PROJECTS ──────────────────────────────────────────── */
 .projects-list {
   display:flex; flex-direction:column; gap:1px;
   border-radius:var(--r-lg); overflow:hidden;
   border:1px solid var(--border); background:var(--border);
   box-shadow:var(--shadow-sm);
 }
-/* project-item is now a real <a> element (was a div+onclick with no
-   keyboard access) so it is natively focusable and operable with
-   Enter — no role/tabindex/keydown shim required. */
 .project-item {
   background:var(--white); padding:28px 32px;
   display:grid; grid-template-columns:60px 1fr auto;
@@ -429,7 +405,6 @@ svg { display:block; }
   transition:background 0.15s var(--ease), transform 0.2s var(--ease);
   cursor:pointer; position:relative;
 }
-.project-item.hidden { display:none; }
 .project-item:hover, .project-item:focus-visible { background:var(--off); }
 .project-item::after {
   content:'→'; position:absolute; right:32px; top:50%; transform:translateY(-50%);
@@ -463,14 +438,6 @@ svg { display:block; }
   display:flex; flex-direction:column; align-items:flex-end;
   gap:8px; padding-top:2px; min-width:100px;
 }
-.project-level-badge {
-  font-size:10px; font-weight:500; letter-spacing:0.04em;
-  padding:3px 10px; border-radius:99px;
-  text-transform:uppercase;
-}
-.lvl-inter { background:var(--green-light); color:var(--green); }
-.lvl-advanced { background:var(--accent-light); color:var(--accent); }
-.lvl-expert { background:#F3E8FF; color:#7C3AED; }
 .project-kpi {
   font-family:var(--font-mono); font-size:11px;
   color:var(--ink4); font-weight:300;
@@ -712,6 +679,8 @@ footer {
   transition:opacity 0.6s var(--ease), transform 0.6s var(--ease);
 }
 .fade-in.visible { opacity:1; transform:translateY(0); }
+/* Content stays visible when JavaScript is unavailable */
+.no-js .fade-in { opacity:1; transform:none; }
 .fade-in.d1 { transition-delay:0.1s; }
 .fade-in.d2 { transition-delay:0.2s; }
 .fade-in.d3 { transition-delay:0.3s; }
@@ -729,9 +698,7 @@ footer {
 .hero-btns      { animation:slideUp 0.7s var(--ease) 0.5s both; }
 .hero-photo-col { animation:slideUp 0.7s var(--ease) 0.35s both; }
 
-/* Respect reduced-motion preference: the original site had no such
-   escape hatch — every animation (blink, slide-up, fade-in, hover
-   transforms) ran unconditionally regardless of OS-level settings. */
+/* Respect the OS-level reduced-motion preference */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior:auto; }
   *, *::before, *::after {

@@ -11,7 +11,7 @@ Static HTML, CSS, and vanilla JavaScript. No build step, no framework, no depend
 ```
 index.html      All page content and markup
 css/styles.css   Styling
-js/main.js       Language toggle, mobile navigation, scroll reveal, project filter, contact form
+js/main.js       Language toggle, mobile navigation, scroll reveal, contact form
 assets/img/      Images, favicon
 robots.txt, sitemap.xml   SEO
 ```

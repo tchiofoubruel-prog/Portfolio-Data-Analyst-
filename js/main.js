@@ -1,34 +1,20 @@
 /* =========================================================
-   Bruel Tchiofouo Yemelo — Portfolio V2
-   Extracted + fixed from the original inline <script>.
-
-   Fixes vs. the original:
-   1. setLang() now updates <html lang="..."> too (WCAG 3.1.1 —
-      the original swapped visible text but never told assistive
-      tech or the browser the document language had changed).
-   2. Toggle buttons (lang pill, project filters) now use
-      aria-pressed instead of a bare CSS class, so screen readers
-      announce the current state.
-   3. Mobile nav manages focus: opening moves focus to the close
-      button, closing returns it to the burger button, and Escape
-      closes it — none of that existed before.
-   4. The contact form no longer fakes a "message sent" state with
-      no actual send. GitHub Pages has no backend, so this now
-      opens a pre-filled mailto: link (guaranteed to work with zero
-      third-party setup). See the FORMSPREE block below if you'd
-      rather wire up a real in-page form submission later.
+   Bruel Tchiofouo Yemelo — Portfolio
+   Language toggle (FR/EN), mobile navigation with focus
+   management, scroll-reveal, contact form (mailto fallback
+   for static hosting).
    ========================================================= */
 
 (function () {
   'use strict';
 
   const TITLES = {
-    fr: 'Bruel Tchiofouo Yemelo — Économiste, Ingénieur de projet & Data Scientist',
-    en: 'Bruel Tchiofouo Yemelo — Economist, Project Engineer & Data Scientist'
+    fr: 'Bruel Tchiofouo Yemelo — Économiste quantitatif & Data Scientist',
+    en: 'Bruel Tchiofouo Yemelo — Quantitative Economist & Data Scientist'
   };
 
   /* ── LANG ──────────────────────────────────────────── */
-  let lang = localStorage.getItem('lang') || 'fr';
+  let lang = localStorage.getItem('lang') || 'en';
 
   function setLang(l) {
     lang = l;
@@ -52,13 +38,10 @@
       el.placeholder = l === 'fr' ? el.dataset.frPh : el.dataset.enPh;
     });
 
-    // Re-run the project filter's "no results" label + doc title in the new language
-    const activeFilterBtn = document.querySelector('.pf-btn[aria-pressed="true"]');
-    if (activeFilterBtn) applyFilter(activeFilterBtn.dataset.filter);
     document.title = TITLES[l];
   }
   window.setLang = setLang;
-  if (lang === 'en') setLang('en'); else document.documentElement.lang = 'fr';
+  if (lang !== 'fr') setLang('en'); else document.documentElement.lang = 'fr';
 
   /* ── MOBILE NAV (with focus management) ────────────── */
   const mobileNav = document.getElementById('mobileNav');
@@ -104,39 +87,13 @@
   }, { threshold: 0.12 });
   document.querySelectorAll('.fade-in').forEach(el => io.observe(el));
 
-  /* ── PROJECT FILTER ────────────────────────────────── */
-  function applyFilter(filter) {
-    document.querySelectorAll('.project-item').forEach(item => {
-      const tags = item.dataset.tags || '';
-      item.classList.toggle('hidden', filter !== 'all' && !tags.includes(filter));
-    });
-  }
-  document.querySelectorAll('.pf-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.pf-btn').forEach(b => b.setAttribute('aria-pressed', 'false'));
-      btn.setAttribute('aria-pressed', 'true');
-      applyFilter(btn.dataset.filter);
-    });
-  });
-
   /* ── CONTACT FORM ──────────────────────────────────── */
-  // GitHub Pages serves static files only — there is no server to
-  // receive a POST. The original form called a fake sendForm() that
-  // always displayed "message sent" even though nothing was
-  // transmitted anywhere. That is a real, user-facing deception and
-  // has been replaced with a working mechanism: a mailto: link
-  // pre-filled with the visitor's input, which opens their own email
-  // client. It requires no account, no API key, and no deployment step.
-  //
-  // FORMSPREE UPGRADE (optional, ~5 minutes):
-  // 1. Create a free form at https://formspree.io (no code).
-  // 2. Replace the body of sendForm() below with:
-  //      fetch('https://formspree.io/f/YOUR_FORM_ID', {
-  //        method: 'POST',
-  //        headers: { 'Accept': 'application/json' },
-  //        body: new FormData(document.getElementById('contactForm'))
-  //      }).then(r => { if (r.ok) showSent(); else showError(); });
-  //    This keeps the visitor on-page instead of opening their mail app.
+  // Static hosting (GitHub Pages) has no backend: the form opens the
+  // visitor's email client via a pre-filled mailto: link.
+  // Optional upgrade: POST to a Formspree endpoint instead —
+  //   fetch('https://formspree.io/f/YOUR_FORM_ID', { method:'POST',
+  //     headers:{Accept:'application/json'},
+  //     body:new FormData(document.getElementById('contactForm')) })
   function sendForm(e) {
     if (e) e.preventDefault();
     const btn = document.getElementById('fBtn');
